@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#10161b">
+ <meta name="robots" content="noindex,nofollow">
+ <title>아틀라스 이송 총관</title>
+ <link rel="icon" href="assets/crest.svg">
+ <link rel="preload" as="font" href="assets/myeongjo.woff" type="font/woff" crossorigin>
+ <link href="style.css" rel="stylesheet">
+ <link href="stage.css" rel="stylesheet">
+ <link href="roster.css" rel="stylesheet">
+ <link href="market.css" rel="stylesheet">
+ <link href="phone-map.css" rel="stylesheet">
+ <link href="guide.css" rel="stylesheet">
+ <link href="portraits.css" rel="stylesheet">
+</head>
+<body>
+<header>
+ <div class="brand"><img src="assets/crest.svg" alt=""><span>아틀라스 이송 총관</span></div>
+ <nav aria-label="주 메뉴">
+  <a href="#world" aria-current="page"><svg><use href="icons.svg#book"/></svg>세계관</a>
+  <a href="#characters"><svg><use href="icons.svg#people"/></svg>인물 소개</a>
+  <a href="#map"><svg><use href="icons.svg#map"/></svg>데미스 지도</a>
+  <a href="#festival" hidden><svg><use href="icons.svg#calendar"/></svg>축제</a>
+ </nav>
+ <div class="utilities">
+  <button id="openCast" aria-label="전체 인물" aria-haspopup="dialog" title="전체 인물" hidden><svg><use href="icons.svg#grid"/></svg><span>전체 인물</span></button>
+  <button class="icon" id="sound" aria-label="배경음 켜기" title="배경음 켜기" aria-pressed="false"><svg><use href="icons.svg#mute"/></svg></button>
+  <button class="icon" id="full" aria-label="전체 화면" title="전체 화면"><svg><use href="icons.svg#full"/></svg></button>
+ </div>
+</header>
+<main>
+ <section id="world" aria-label="세계관">
+  <div class="scene"><img id="landscape" alt="" fetchpriority="high"></div>
+  <div class="shade"></div>
+  <div class="composition">
+   <div id="story" aria-live="polite" aria-atomic="true"></div>
+   <div class="chapters" role="group" aria-label="세계관 주제"></div>
+  </div>
+  <button class="plate" id="openScene" hidden aria-label="풍경 보기" aria-haspopup="dialog"><svg><use href="icons.svg#image"/></svg><span>풍경 보기</span></button>
+  <button class="plate" id="openRealm" hidden aria-label="왕국 지도" aria-haspopup="dialog"><svg><use href="icons.svg#compass"/></svg><span>왕국 지도</span></button>
+ </section>
+ <section id="festival" aria-label="왕국 축제 달력" hidden>
+  <div id="leaf">
+   <div class="season">
+    <img id="seasonArt" alt="" draggable="false">
+    <div class="turnMonth">
+     <button id="earlier" aria-label="이전 달"><svg><use href="icons.svg#turn"/></svg></button>
+     <button id="pickMonth" aria-haspopup="dialog"><span id="monthLabel"></span><svg><use href="icons.svg#turn"/></svg></button>
+     <button id="later" aria-label="다음 달"><svg><use href="icons.svg#turn"/></svg></button>
+    </div>
+   </div>
+   <div id="dates" aria-label="날짜" role="group"></div>
+   <div id="eventText" aria-live="polite" aria-atomic="true"></div>
+  </div>
+ </section>
+ <section id="characters" aria-label="인물 소개" hidden>
+  <div class="portraitBackdrop" aria-hidden="true"></div>
+  <div class="portraitSlot">
+   <div class="scene"><div class="setting"></div><div class="figure"><img id="portrait" alt=""></div></div>
+  </div>
+  <div class="shade"></div>
+  <div class="motes" aria-hidden="true"></div>
+  <div class="composition">
+   <div id="bio" aria-live="polite" aria-atomic="true"></div>
+   <div class="strip">
+    <div id="affiliations" role="group" aria-label="소속과 활동 구역"></div>
+    <div id="members" class="roster" role="group" aria-label="인물 선택"></div>
+   </div>
+  </div>
+  <button class="plate" id="openArt" aria-label="원화 보기" aria-haspopup="dialog"><svg><use href="icons.svg#image"/></svg><span>원화 보기</span></button>
+ </section>
+
+ <section id="map" aria-label="데미스 지도" hidden>
+  <div class="atlas" tabindex="0" aria-label="데미스 도시 지도. 방향키로 이동, 더하기와 빼기로 확대와 축소, 홈 키로 전체 보기">
+   <img id="city" alt="왼쪽 강과 돌다리, 성벽 위의 성, 오른쪽 귀족 거주구역, 중앙 분수대를 둘러싼 시장이 그려진 데미스" draggable="false" decoding="async">
+   <div id="pins"></div>
+  </div>
+  <div class="mapTint"></div>
+  <div class="mapTitle" hidden><div class="roman" lang="en">Demis</div><h1>수도 데미스</h1></div>
+  <div id="place" hidden aria-live="polite">
+   <button class="icon dismiss" id="hidePlace" aria-label="지역 설명 닫기"><svg><use href="icons.svg#close"/></svg></button>
+   <div id="placeText"></div>
+  </div>
+  <div class="cityDock">
+   <div class="fastNav" role="group" aria-label="지역 바로가기"></div>
+   <div class="zoom" role="group" aria-label="지도 조작">
+    <button class="icon" id="plus" aria-label="지도 확대" title="확대"><svg><use href="icons.svg#plus"/></svg></button>
+    <output id="scale" aria-label="지도 배율">100%</output>
+    <button class="icon" id="minus" aria-label="지도 축소" title="축소"><svg><use href="icons.svg#minus"/></svg></button>
+    <button class="icon" id="fit" aria-label="지도 전체 보기" title="전체 보기"><svg><use href="icons.svg#fit"/></svg></button>
+   </div>
+  </div>
+  <button class="icon" id="help" aria-haspopup="dialog" aria-label="지도 조작법" title="지도 조작법"><svg><use href="icons.svg#help"/></svg></button>
+  <div id="mapStatus" role="status">데미스 지도를 불러오는 중…</div>
+ </section>
+ <section id="market" aria-label="데미스 시장" hidden>
+  <div id="marketView" tabindex="0" aria-label="시장 지도. 방향키로 이동, 더하기와 빼기로 확대와 축소, 홈 키로 전체 보기">
+   <div id="marketSheet">
+    <img id="marketArt" alt="중앙 분수광장과 데미스강 사이에 펼쳐진 시장" draggable="false">
+    <img id="zones" alt="북서쪽 식료품 거리, 북동쪽 잡화 거리와 약초·마도구 거리, 남서쪽 용병 거리와 강변 뒷골목, 남동쪽 부티크·살롱 거리와 대장장이 거리" draggable="false" aria-hidden="true">
+    <svg id="shopPins" viewBox="0 0 1920 1080" role="group" aria-label="시장 상세 위치" style="display:none"></svg>
+   </div>
+   <div id="marketCaption" hidden><div class="roman" lang="en">Demis</div><h1>데미스 시장</h1></div>
+  </div>
+  <aside id="shopInfo" hidden aria-label="시장 장소 안내">
+   <button class="icon" id="hideShop" aria-label="장소 안내 닫기"><svg><use href="icons.svg#close"/></svg></button>
+   <div id="shopCopy" aria-live="polite" aria-atomic="true"></div>
+  </aside>
+  <div id="marketStatus" role="status" hidden></div>
+  <div class="marketDock">
+   <a href="#map" id="toCity" aria-label="데미스 도시 전경으로 돌아가기"><svg><use href="icons.svg#map"/></svg>도시 전경</a>
+   <div class="marketLayers" role="group" aria-label="시장 지도 표시">
+    <button id="district" aria-controls="zones" aria-pressed="false"><svg><use href="icons.svg#grid"/></svg>구역</button>
+    <button id="detail" aria-controls="shopPins" aria-pressed="false"><svg><use href="icons.svg#market"/></svg>상세</button>
+   </div>
+   <div class="marketTools" role="group" aria-label="시장 지도 조작">
+    <button id="marketMinus" aria-label="시장 지도 축소"><svg><use href="icons.svg#minus"/></svg></button>
+    <output id="marketScale" aria-label="시장 지도 배율">100%</output>
+    <button id="marketPlus" aria-label="시장 지도 확대"><svg><use href="icons.svg#plus"/></svg></button>
+    <button id="marketFit" aria-label="시장 전체 보기" title="시장 전체 보기"><svg><use href="icons.svg#fit"/></svg></button>
+   </div>
+  </div>
+ </section>
+ <div class="frame" aria-hidden="true">
+  <svg viewBox="0 0 96 96"><use href="icons.svg#corner"/></svg><svg viewBox="0 0 96 96"><use href="icons.svg#corner"/></svg>
+  <svg viewBox="0 0 96 96"><use href="icons.svg#corner"/></svg><svg viewBox="0 0 96 96"><use href="icons.svg#corner"/></svg>
+ </div>
+</main>
+<dialog id="locations" class="picker" aria-labelledby="locationTitle">
+ <div class="galleryHead"><h2 id="locationTitle">데미스 주요 장소</h2><button class="icon dismiss" aria-label="장소 목록 닫기" autofocus><svg><use href="icons.svg#close"/></svg></button></div>
+ <div id="placeList"></div>
+</dialog>
+<dialog id="monthList" class="picker" aria-labelledby="monthHead">
+ <div class="galleryHead"><h2 id="monthHead">월 선택</h2><button class="icon dismiss" aria-label="월 선택 닫기" autofocus><svg><use href="icons.svg#close"/></svg></button></div>
+ <div id="months"></div>
+</dialog>
+<dialog id="realm" aria-labelledby="realmTitle">
+ <div class="galleryHead"><h2 id="realmTitle"><svg><use href="icons.svg#compass"/></svg>피커 왕국 지도</h2><button class="icon dismiss" aria-label="왕국 지도 닫기" autofocus><svg><use href="icons.svg#close"/></svg></button></div>
+ <div id="realmView" tabindex="0" aria-label="왕국 지도. 두 손가락으로 확대하고 한 손가락으로 이동할 수 있습니다.">
+  <img id="realmArt" alt="중앙의 데미스, 북쪽 에델, 북서쪽 카란, 북동쪽 실반, 서쪽 라돈, 남서쪽 베른, 남동쪽 루체, 남쪽 포르토가 그려진 피커 왕국" draggable="false">
+ </div>
+ <div class="realmPanel">
+  <div class="mapBar">
+   <button id="realmFit"><svg><use href="icons.svg#fit"/></svg>전체 보기</button>
+   <button id="realmMinus" aria-label="왕국 지도 축소"><svg><use href="icons.svg#minus"/></svg></button>
+   <output id="realmScale" aria-label="왕국 지도 배율"></output>
+   <button id="realmPlus" aria-label="왕국 지도 확대"><svg><use href="icons.svg#plus"/></svg></button>
+  </div>
+  <p id="cityDesc" aria-live="polite"></p>
+  <div id="towns" role="group" aria-label="도시별 위치와 데미스에서 걸리는 시간"></div>
+ </div>
+</dialog>
+<dialog id="castList" aria-labelledby="castTitle">
+ <div class="galleryHead"><h2 id="castTitle">전체 인물</h2><button class="icon dismiss" aria-label="인물 목록 닫기" autofocus><svg><use href="icons.svg#close"/></svg></button></div>
+ <div id="everyone"></div>
+</dialog>
+<dialog id="gallery" aria-labelledby="artTitle">
+ <div class="galleryHead"><h2 id="artTitle"></h2><button class="icon dismiss" aria-label="원화 닫기" autofocus><svg><use href="icons.svg#close"/></svg></button></div>
+ <div class="viewer"><img alt="" id="artImage"></div>
+ <div id="pictures" role="group" aria-label="원화 선택"></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <button class="icon dismiss" aria-label="조작법 닫기" autofocus><svg><use href="icons.svg#close"/></svg></button>
+ <h2 id="guideTitle">지도 조작법</h2>
+ <dl>
+  <dt>지역 둘러보기</dt><dd>시장을 누르면 시장 지도가 열려요. 구역과 상세 버튼을 한 번 더 누르면 표시가 사라져요. 성과 귀족 거주 구역은 표식을 눌러 설명을 볼 수 있어요.</dd>
+  <dt>이동</dt><dd>마우스나 한 손가락으로 지도를 끌어 보세요. 키보드 방향키로도 움직일 수 있어요.</dd>
+  <dt>확대와 축소</dt><dd>마우스 휠을 돌리거나 두 손가락을 벌리고 오므리세요. +, − 버튼도 쓸 수 있어요.</dd>
+  <dt>전체 보기</dt><dd>오른쪽 아래의 과녁 모양 버튼을 누르거나 Home 키를 누르세요.</dd>
+ </dl>
+</dialog>
+<div id="message" role="status" hidden></div>
+<audio id="bgm" preload="none" hidden></audio>
+<script type="module" src="main.js"></script>
+</body>
+</html>

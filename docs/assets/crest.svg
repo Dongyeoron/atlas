@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 90">
+ <defs>
+  <linearGradient id="brass" x2="0" y2="1"><stop stop-color="#ffe9ab"/><stop offset=".32" stop-color="#f0c881"/><stop offset=".62" stop-color="#cf9b52"/><stop offset="1" stop-color="#ffdf91"/></linearGradient>
+  <g id="wing" fill="url(#brass)">
+   <path d="M40 27C23 22 15 25 1 15c4 10 10 13 19 16l17 3-3-5c-7-1-14-2-20-5 11 3 15 1 26 3Z"/>
+   <path d="M34 37C25 34 15 35 6 29c6 10 17 12 26 13zM33 45c-9-1-13-1-20-5 3 8 12 10 20 10zm0 7c-5 0-11-1-15-3 5 7 10 8 17 8zm2 7c-4 0-7 0-11-2 4 5 8 7 14 6z"/>
+   <path d="M49 80C32 71 28 66 23 65q3 6 15 10-3 2-9-1 6 7 16 4l4 4z"/>
+  </g>
+ </defs>
+ <use href="#wing"/><use href="#wing" transform="translate(104) scale(-1 1)"/>
+ <path fill="url(#brass)" d="m52 1 4 8-2 4 3 3 6-6-1-4 5 2-3 11q-11-4-24 0L37 8l5-2-1 4 6 6 3-3-2-4z"/>
+ <path d="M52 20q10 6 22 7L72 52Q70 64 52 74 34 64 32 52l-2-25q12-1 22-7Z" stroke="url(#brass)" fill="#182026" stroke-width="2.5"/>
+ <path d="M52 24q9 5 18 6l-1.8 21Q67 61 52 70 37 61 35.8 51L34 30q9-1 18-6Z" stroke="#e1bc79" stroke-width="1" fill="none"/>
+ <path fill="url(#brass)" fill-rule="evenodd" d="M52 29 63 55l4 2H53l4-2-2-6h-9l-2 6 4 2H37l4-2zm-5 17.5h7.5L51 37zM52 58l3 3-3 3-3-3z"/>
+</svg>

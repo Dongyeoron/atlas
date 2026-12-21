@@ -1,0 +1,155 @@
+/* The guide follows the existing phone breakpoint, including rotated phones. */
+@font-face{font-family:GuideTitle;src:url(assets/guide/title.woff);font-weight:700;font-display:swap}
+@font-face{font-family:GuideBody;src:url(assets/guide/body.woff);font-weight:400;font-display:swap}
+.phone{--title:GuideTitle,var(--serif);--copy:GuideBody,AtlasSans,sans-serif}
+.phone #story .text{font-family:var(--copy)}
+.phone #story h1,.phone .chapters,.phone [href="#festival"],.phone #openRealm{font-family:var(--title)}
+.phone #openRealm{right:5.5vw;top:5.5vw;width:auto;border-radius:0;padding:0 .87em;gap:.53em;font-size:clamp(.86rem,3.5vw,1rem)}
+.phone #openRealm span{display:inline}
+.phone #openRealm svg{width:1.26em}
+@media(orientation:portrait){
+ .phone #landscape[src$="/rusty-spear-yard.webp"]{height:min(63%,83vw);object-position:53% center}
+}
+@media(orientation:portrait) and (max-height:755px){
+ .phone #world:has(#landscape[src$="/rusty-spear-yard.webp"]) .shade{background:linear-gradient(0deg,#0c1724 46%,transparent 65%)}
+}
+@media(orientation:portrait) and (min-height:800px){
+ .phone #world:has(#landscape[src$="/rusty-spear-yard.webp"]) .composition{gap:4.5dvh}
+}
+.phone .chapters button{padding-inline:.23em;gap:.28em}
+.phone .chapters button:first-child,.phone .chapters button:last-child{flex:1.24}
+.phone :is(.picker,#realm,#festival){font-family:var(--copy);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.phone :is(.picker,#realm,#festival) h2{font-family:var(--title)}
+.phone .picker{width:92dvw;max-width:500px;max-height:90dvh;
+ padding:12px 16px 19px;background:linear-gradient(140deg,#1a2d39,#09131c);
+ color:var(--ivory);border:1px solid #dab97c;box-shadow:inset 0 0 0 4px #101923,inset 0 0 0 5px #b9975d87}
+.phone .picker::backdrop{background:#030b16ce;backdrop-filter:blur(4px)}
+.phone .picker .galleryHead{margin:0 -2px 10px 2px}
+.phone .picker h2{color:var(--gold);font-size:1.17rem}
+#placeList,#months{display:grid;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#placeList button,#months button,#towns button{display:flex;flex-direction:column;justify-content:center;align-items:center;
+ font:700 .94rem/1.3 var(--title);color:var(--ivory);background:#0b151f9e;border:1px solid #b798645e}
+#placeList button{position:relative;height:clamp(78px,16dvh,145px);isolation:isolate;overflow:hidden;justify-content:flex-end}
+#placeList img,#placeList button:after{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;z-index:-1}
+#placeList button:after{content:"";background:linear-gradient(0deg,#05101afc 2%,#06101b9e 26%,transparent 65%)}
+#placeList span{padding-bottom:9px;text-shadow:0 1px 4px #000}
+#months{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#months button{height:clamp(62px,10dvh,86px);font-size:1.1rem}
+#months small,#towns small{font:400 .85rem/1.25 var(--copy);margin-top:4px;color:#d7c29d}
+.phone #months small,.phone #eventText h2{word-break:keep-all;word-spacing:.08em}
+#placeList button[aria-pressed=true],#months button[aria-pressed=true],#towns button[aria-pressed=true]{
+ background:#96723747;border-color:var(--gold);box-shadow:inset 0 0 0 2px #17212b,inset 0 0 0 3px #c69757a8;color:#fada9d}
+#realm[open]{
+ display:grid;grid-template-rows:auto minmax(160px,1fr) auto;grid-template-columns:minmax(0,1fr);
+ width:100dvw;height:100dvh;max-width:none;max-height:none;color:var(--ivory);
+ padding:max(env(safe-area-inset-top),5px) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+ background:radial-gradient(ellipse at 50% 32%,#253b49,#101c26 64%,#09141f);overflow:auto;
+}
+#realm .galleryHead{padding:0 2px 6px 6px}
+#realmTitle{display:flex;align-items:center;gap:9px;letter-spacing:-.02em;font-size:1.26rem}
+#realmTitle svg{color:var(--gold)}
+#realmView{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;outline-offset:-2px}
+#realmView:active{cursor:grabbing}
+#realmArt{pointer-events:none;position:absolute;left:0;top:0;transform-origin:0 0;aspect-ratio:1;box-shadow:0 0 24px #0006}
+.realmPanel{display:grid;align-content:center}
+.mapBar,.mapBar button,#cityDesc{display:flex;align-items:center;justify-content:center}
+.mapBar{color:var(--gold);gap:3px;padding-block:4px;border-bottom:1px solid #c8a56761}
+.mapBar output{color:var(--ivory);font-size:.94rem;min-width:3.1em;text-align:center}
+.mapBar #realmFit{gap:7px;font:700 .94rem var(--title);margin-right:auto;padding-inline:6px}
+#cityDesc{font-size:.91rem;line-height:1.5;padding:3px 8px;text-align:center;text-wrap:balance;min-height:54px}
+#towns{display:grid;gap:5px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#towns button{min-height:clamp(49px,7.7dvh,70px)}
+#towns small{margin-top:2px}
+/* A month is one leaf. Calendar dates are grouped in seven-day rows without imposing a real-world year. */
+#festival{background:#0c1823;touch-action:pan-y pinch-zoom;overflow:auto;overscroll-behavior:contain}
+#leaf{
+ position:relative;display:grid;grid-template-rows:minmax(112px,1.12fr) minmax(156px,1fr) auto;
+ height:100%;min-height:430px;grid-template-columns:minmax(0,1fr);
+ background:radial-gradient(ellipse at 50% 70%,#1a3040,transparent 67%),#0b1520;
+ user-select:none;-webkit-user-select:none
+}
+.season{position:relative;isolation:isolate;overflow:hidden}
+#seasonArt,.season:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover}
+.season:after{content:"";z-index:-1;background:linear-gradient(0deg,#0b1926 1%,#0b1926a6 22%,#0b192608 66%),linear-gradient(90deg,#0b19264d,transparent 30%,transparent 70%,#0b19264d)}
+.turnMonth{position:absolute;bottom:4%;left:7%;right:7%;display:flex;justify-content:space-between;align-items:center}
+.turnMonth button{display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--title);color:#fff4d8}
+.turnMonth button:not(#pickMonth){background:#071420bc;border:1px solid #e7c384b5;border-radius:50%;color:#f3d294}
+#pickMonth{font-size:clamp(1.8rem,4.6dvh,2.55rem);letter-spacing:-.045em;text-shadow:0 2px 5px #000a;padding-left:21px}
+#pickMonth svg{width:16px;height:16px;transform:rotate(-90deg);color:var(--gold);stroke-width:2.2}
+#later svg{transform:scaleX(-1)}
+#dates{
+ position:relative;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(5,minmax(0,1fr));
+ margin:0 6%;padding:clamp(10px,1.8dvh,17px) 3.3%;font:700 clamp(1rem,2.16dvh,1.24rem)/1 var(--title);
+ border:1px solid #efc783;background:radial-gradient(ellipse,#fff2d2,#edd9ae 82%,#d6b77e);color:#443022;
+ box-shadow:inset 0 0 0 3px #dfc393,inset 0 0 0 4px #967344,0 3px 0 -1px #8e7044,0 6px 0 -2px #d4b781,0 12px 18px -6px #0209129c;
+}
+#dates:before{content:"";position:absolute;inset:0;pointer-events:none;background:url(grain.svg);mix-blend-mode:multiply;opacity:.19}
+#dates span,#dates mark{position:relative;display:grid;place-items:center;isolation:isolate;background:none;color:inherit;font-variant-numeric:tabular-nums}
+#dates :nth-child(n+8){border-top:1px solid #99734b3b}
+#dates mark{color:#fff4d0}
+#dates mark:before{content:"";position:absolute;height:82%;aspect-ratio:1;max-width:96%;max-height:38px;border-radius:50%;z-index:-1;background:#7c2e23;box-shadow:0 0 0 1px #977241,inset 0 0 0 2px #d8b673,inset 0 0 0 3px #8e442a}
+#dates.range mark{color:#762e24;background:#97382119}
+#dates.range mark:before{border-radius:0;inset:0;background:none;height:auto;max-height:none;max-width:none;aspect-ratio:auto;box-shadow:none;border-block:1px solid #a45f3e5c}
+#eventText{text-align:center;align-self:center;padding:clamp(14px,2.8dvh,30px) 7% clamp(22px,4.3dvh,44px)}
+.eventDate,.eventDate button{display:flex;align-items:center;justify-content:center;color:var(--gold);font:700 .96rem/1.4 var(--title)}
+.eventDate{gap:12px}
+.eventDate button{gap:6px;margin-block:-10px}
+.eventDate i{width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
+.eventDate svg{width:1.14em;height:1.14em}
+#eventText h2{font-size:clamp(1.32rem,3.15dvh,1.74rem);margin:4px 0 8px;letter-spacing:-.04em}
+#eventText p{font-size:clamp(.92rem,3.85vw,1.08rem);line-height:1.6;text-wrap:pretty;color:#ece6dc;letter-spacing:-.02em}
+@media(orientation:portrait) and (max-height:700px){
+ #eventText{padding:14px 7% 22px}
+ #eventText h2{margin:3px 0 6px}
+ #eventText p{font-size:.89rem;line-height:1.43}
+ .turnMonth{bottom:3%}
+ #realm .galleryHead{padding-bottom:3px}
+ .mapBar{padding-block:0}
+ #cityDesc{min-height:46px;font-size:.875rem}
+}
+@media(max-width:380px){
+ .phone .chapters svg{display:none}
+ .phone #openRealm{padding-inline:.64em;font-size:.85rem}
+ #months small{font-size:.79rem}
+ #placeList span{font-size:.85rem}
+}
+@media(orientation:landscape){
+ .phone:not(.phoneMap) header{display:flex;gap:0;padding-inline:max(1.5vw,env(safe-area-inset-left),env(safe-area-inset-right))}
+ .phone:not(.phoneMap) .brand span{display:none}
+ .phone:not(.phoneMap) nav a{min-width:0;font-size:.91rem;padding:0 .45em}
+ .phone:not(.phoneMap) .brand img{display:block;width:36px}
+ .phone:not(.phoneMap) .utilities{gap:0}
+ .phone #world .plate{top:auto;bottom:5dvh;padding:0 .65em;gap:.4em;font-size:.875rem}
+ .phone #openRealm{right:4vw}
+ .phone #world .composition{padding-left:max(4.5vw,env(safe-area-inset-left))}
+ .phone #world .chapters{width:50vw;font-size:.9rem}
+ .phone #story .text{max-width:51vw;max-height:44dvh;overflow:auto;pointer-events:auto}
+ .phone .picker{max-width:800px;max-height:96dvh}
+ #placeList,#months{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #placeList button{height:clamp(78px,33dvh,185px)}
+ #months button{height:clamp(53px,20dvh,90px)}
+ #realm[open]{grid-template-columns:1fr minmax(260px,45%);grid-template-rows:auto minmax(0,1fr);gap:0 12px}
+ #realm .galleryHead{grid-area:1/2;padding:0}
+ #realmView{grid-area:1/1/3/2}
+ .realmPanel{grid-area:2/2}
+ #leaf{grid-template-columns:45% 55%;grid-template-rows:minmax(0,1fr) auto;min-height:245px}
+ .season{grid-area:1/1/3/2}
+ .turnMonth{bottom:10%;left:max(8%,env(safe-area-inset-left))}
+ #dates{grid-area:1/2;margin:4dvh max(6%,env(safe-area-inset-right)) 0 6%;padding-block:8px;font-size:.94rem}
+ #eventText{grid-area:2/2;padding:12px max(6%,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) 6%}
+ #eventText p{font-size:.875rem;line-height:1.38}
+ #eventText h2{margin:1px 0 4px;font-size:1.14rem}
+ .eventDate,.eventDate button{font-size:.86rem}
+}
+@media(orientation:landscape) and (max-width:740px){
+ .phone #openRealm span{display:none}
+ .phone #world .plate{padding:0;width:44px;border-radius:50%;justify-content:center}
+}
+@media(max-height:370px),(max-width:370px){
+ .phoneMap .brand{display:none}
+}
+@media(max-height:315px),(max-width:315px){
+ .phoneMap nav a svg{display:none}
+ .phoneMap nav a{min-height:36px}
+ .phoneMap nav{max-height:none}
+}
