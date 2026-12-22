@@ -1,0 +1,133 @@
+/* The two map screens use the phone's full short edge for the illustration.
+   Native landscape and portrait lock share the same logical dimensions. */
+body.phoneMap {
+ --rail:clamp(78px,9dvmax,84px);
+ --foot:env(safe-area-inset-bottom);
+ --edge:5px;
+ --rail-bg:linear-gradient(155deg,#182632,#0b151f 68%,#111e29);
+ position:fixed;top:0;left:0;
+ width:100dvw;height:100dvh;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+ grid-template: minmax(0,1fr) / var(--rail) minmax(0,1fr);
+ -webkit-text-size-adjust:100%;text-size-adjust:100%;
+}
+body.turnedMap {
+ --foot:env(safe-area-inset-left);
+ width:100dvh;height:100dvw;
+ padding:env(safe-area-inset-right) env(safe-area-inset-bottom) 0 env(safe-area-inset-top);
+ transform-origin:0 0;transform:translateX(100dvw) rotate(90deg);
+}
+.phoneMap main {grid-area:1 / 2}
+.phoneMap :is(#map,#market) {right:var(--rail);overflow:visible}
+.phoneMap #marketView {inset:0}
+body.phoneMap:has(#market:not([hidden])) .frame,body.phoneMap .frame {inset:4px calc(var(--rail) + 4px) 4px 4px;opacity:.62}
+.phoneMap .frame svg {width:32px}
+.phoneMap #map {--dock:14px}
+.phoneMap .pin .seal {width:2.15em}
+.phoneMap .pin .label {font-size:.875rem;padding:.23em .58em}
+.phoneMap .atlas {isolation:isolate}
+.phoneMap #help {right:12px;top:auto;bottom:calc(12px + var(--foot))}
+
+/* Page navigation on the left, map actions on the right. */
+.phoneMap header,.phoneMap .cityDock,.phoneMap .marketDock {
+ display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;
+ gap:0;padding:4px 0 calc(4px + var(--foot));background:var(--rail-bg);
+ border:0;color:var(--ivory);text-align:center;
+}
+.phoneMap header {grid-area:1 / 1;border-right:1px solid var(--brass);box-shadow:2px 0 12px #0004}
+.phoneMap header:after,.phoneMap .brand span {display:none}
+.phoneMap .brand {justify-content:center;height:16%;max-height:72px}
+.phoneMap .brand img {display:block;max-height:100%;width:clamp(38px,11dvmin,52px)}
+.phoneMap nav,.phoneMap .utilities {
+ position:static;display:flex;flex-direction:column;align-items:center;
+ width:100%;height:auto;padding:0;margin:0;background:none;border:0;gap:0
+}
+.phoneMap nav {flex:1;justify-content:center;max-height:65%}
+.phoneMap nav a,.phoneMap .fastNav button,.phoneMap #toCity,.phoneMap .marketLayers button {
+ display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;
+ min-height:0;max-height:88px;min-width:0;width:100%;padding:2px 1px;gap:4px;
+ font:700 .875rem/1.2 var(--serif);letter-spacing:-.045em;white-space:nowrap
+}
+.phoneMap nav svg,.phoneMap .fastNav svg,.phoneMap #toCity svg,.phoneMap .marketLayers svg {
+ display:block;width:1.42rem;height:1.42rem;color:var(--gold)
+}
+.phoneMap nav a[aria-current] {background:linear-gradient(90deg,transparent,#d2aa653b)}
+.phoneMap nav a[aria-current]:before {inset:0 0 0 auto;height:auto;width:2px;background:#eac07a}
+.phoneMap nav a[aria-current]:after {width:7px;height:7px;inset:calc(50% - 4px) -3px auto auto}
+.phoneMap .utilities {color:var(--gold)}
+.phoneMap .utilities .icon {border:0}
+.phoneMap .cityDock,.phoneMap .marketDock {
+ position:absolute;inset:0 auto 0 100%;width:var(--rail);height:auto;
+ border-left:1px solid var(--brass);box-shadow:-2px 0 12px #0004
+}
+.phoneMap .fastNav,.phoneMap .marketLayers,.phoneMap .zoom,.phoneMap .marketTools {
+ position:static;display:flex;flex-direction:column;align-items:stretch;
+ background:none;border:none;gap:0;padding:0;box-shadow:none
+}
+.phoneMap .fastNav {flex:1;justify-content:space-evenly}
+.phoneMap .fastNav button:last-child {white-space:normal;text-wrap:balance;padding-inline:5px}
+.phoneMap .marketLayers {flex:2;justify-content:center}
+.phoneMap #toCity {color:var(--gold);border-bottom:1px solid #bd9d644d}
+.phoneMap .zoom,.phoneMap .marketTools {
+ align-items:center;color:var(--gold);border-top:1px solid #bd9d6475
+}
+.phoneMap .zoom .icon,.phoneMap .marketTools button {
+ width:100%;height:44px;min-height:44px;font-size:1rem;aspect-ratio:auto
+}
+.phoneMap .zoom output,.phoneMap .marketTools output {
+ display:block;color:var(--ivory);font:400 .875rem/1.2 AtlasSans,sans-serif
+}
+.phoneMap #marketPlus {order:-1}
+.phoneMap #marketMinus {order:1}
+.phoneMap .zoom #fit,.phoneMap #marketFit {
+ order:2;border:0;border-top:1px solid #bd9d644d;padding:0;margin:0
+}
+.phoneMap #marketFit svg {width:1.35em;height:1.35em}
+@media (max-height:325px), (max-width:325px) {
+ .phoneMap .brand,.phoneMap .marketTools output,.phoneMap .zoom output {display:none}
+ .phoneMap nav a,.phoneMap .fastNav button,.phoneMap #toCity,.phoneMap .marketLayers button {gap:2px}
+ .phoneMap .fastNav button:last-child svg {display:none}
+}
+@media (max-height:285px), (max-width:285px) {
+ .phoneMap .zoom .icon,.phoneMap .marketTools button {height:38px;min-height:38px}
+ .phoneMap .fastNav svg,.phoneMap #toCity svg,.phoneMap .marketLayers svg {display:none}
+}
+
+/* Keep the artwork visible beside the selected location. */
+#shopPins .shopHit {display:none}
+.phoneMap #shopPins .shopHit {display:block;pointer-events:all}
+.phoneMap #place,.phoneMap #shopInfo,.phoneMap #shopInfo.left,.phoneMap #marketStatus {
+ top:calc((100% - var(--foot))/2);bottom:auto;transform:translateY(-50%);max-height:calc(100% - 24px - var(--foot));
+ padding:18px 20px;overflow:auto;overscroll-behavior:contain;touch-action:auto;
+}
+.phoneMap #place,.phoneMap #shopInfo,.phoneMap #shopInfo.left {width:clamp(220px,43%,345px);max-width:calc(100% - 28px)}
+.phoneMap #place,.phoneMap #shopInfo.left {left:14px;right:auto}
+.phoneMap #shopInfo:not(.left) {right:14px;left:auto}
+.phoneMap #marketStatus {transform:translate(-50%,-50%)}
+.phoneMap #place .dismiss,.phoneMap #hideShop {top:2px;right:3px}
+.phoneMap #place h2 {font-size:1.1rem}
+.phoneMap #place p,.phoneMap #shopInfo p {font-size:.9375rem;line-height:1.54}
+.phoneMap #place p {margin-top:9px}
+.phoneMap .shopSeal {display:none}
+.phoneMap #shopInfo {display:flex;flex-direction:column;overflow:hidden}
+.phoneMap #shopCopy {display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;min-height:0}
+.phoneMap #shopCopy :is(.alleyPlaces,p:not(.clue)) {overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.phoneMap .shopMeta {font-size:.875rem;letter-spacing:0}
+.phoneMap #shopInfo h2 {font-size:1.18rem;margin-top:4px}
+.phoneMap #shopInfo hr {margin:12px 0}
+.phoneMap #shopInfo:has(.alleyPlaces) {width:clamp(256px,52%,390px);--row-gap:6px;padding-block:13px}
+.phoneMap #shopInfo:has(.alleyPlaces) hr {margin-block:8px}
+.phoneMap .alleyPlaces dt {font-size:1rem}
+.phoneMap .alleyPlaces dd {font-size:.9rem;line-height:1.42;margin-top:3px}
+.phoneMap #shopInfo p.clue {margin-top:8px}
+
+/* Native dialogs live in the top layer, outside the transformed body. */
+.phoneMap #guide {
+ position:fixed;inset:50% auto auto 50%;margin:0;transform:translate(-50%,-50%);
+ width:min(88dvmax,660px);max-width:none;max-height:calc(100dvmin - 28px);
+ padding:18px 24px;overflow:auto
+}
+.turnedMap #guide {transform:translate(-50%,-50%) rotate(90deg)}
+.phoneMap #guide h2 {font-size:1.2rem}
+.phoneMap #guide dl {display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin-top:14px}
+.phoneMap #guide dt,.phoneMap #guide dd {font-size:.93rem;line-height:1.5;margin:0}

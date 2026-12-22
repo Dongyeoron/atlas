@@ -1,0 +1,186 @@
+@font-face{font-family:AtlasLines;src:url(assets/guide/lines.woff) format('woff');font-weight:700;font-display:swap}
+.portraitPanel{display:contents}
+
+/* Shared focal points for the main portraits and both character selectors.
+   Heights refer to the original painted canvas, including the shoulders. */
+body :is([data-person=marlok],[data-id=marlok]){--focus-x:49%;--print:105%;--thumb:123%}
+body :is([data-person=horus],[data-id=horus]){--focus-x:42%;--print:107%;--thumb:125%}
+body :is([data-person=rogan],[data-id=rogan]){--print:163%;--thumb:197%;--focus-x:49.5%}
+body :is([data-person=felix],[data-id=felix]){--focus-x:49%;--print:117%;--thumb:137%}
+body :is([data-person=lennox],[data-id=lennox]){--focus-x:57%;--print:131%;--thumb:151%}
+body :is([data-person=elio],[data-id=elio]){--focus-x:50%;--print:112%;--thumb:132%}
+body :is([data-person=arthur],[data-id=arthur]){--focus-x:50%;--print:100%;--thumb:111%}
+body :is([data-person=everard],[data-id=everard]){--focus-x:33%;--print:100%;--thumb:107%}
+body :is([data-person=bram],[data-id=bram]){--focus-x:49%;--print:101%;--thumb:117%}
+body .roster [data-id] .face img{
+ position:absolute;top:0;left:50%;height:var(--thumb);width:auto;
+ transform:translateX(calc(-1 * var(--focus-x)));object-fit:contain
+}
+
+body #characters{
+ display:grid;grid-template-areas:"photo" "bio" "roster";
+ grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(124px,1fr) auto auto;
+ padding:clamp(19px,3.2dvh,32px) 6.6vw clamp(19px,3dvh,32px);
+ background:radial-gradient(ellipse at center top,#2d3c48,#111f2c 45%,#091421 85%);
+ overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none
+}
+body .portraitBackdrop{
+ display:block;position:absolute;inset:0;z-index:-4;overflow:hidden;pointer-events:none;
+}
+body .portraitBackdrop img{
+ position:absolute;inset:-12% -15% auto;width:130%;height:92%;object-fit:cover;
+ object-position:50% 30%;filter:blur(clamp(20px,6.2vmin,33px)) saturate(1.24);
+}
+body #characters[data-person] .shade{
+ display:block;
+ background:linear-gradient(180deg,#08152938 0%,#08162831 24%,#09182aaa 42%,#091724de 55%,#0b1725f5 70%,#09131f 80%);
+}
+body #characters .composition{display:contents}
+body #characters .strip{grid-area:roster;width:100%}
+body #characters #bio{
+ grid-area:bio;align-self:center;width:100%;margin:clamp(11px,2dvh,21px) 0 0;
+ max-width:none;padding:0;min-width:0
+}
+body #characters .biography{min-height:3lh;max-width:none}
+body #characters[data-person=rogan] .biography{font-family:var(--copy)}
+body #characters .voice{
+ font-family:AtlasLines,var(--serif);white-space:normal;text-wrap:balance;
+ line-height:1.4;text-shadow:0 1px 5px #060e1ac9;
+}
+body #characters #openArt{
+ position:relative;inset:auto;grid-area:bio;place-self:start end;z-index:1;
+ margin-top:clamp(11px,2dvh,21px);width:auto;padding:0 .52em;gap:.42em;
+ font:700 .875rem var(--serif);border-radius:0;background:#101a24;
+ box-shadow:inset 0 0 0 3px #101a24,inset 0 0 0 4px #d1ad6f55
+}
+body #openArt span{display:inline}
+body #openArt svg{width:1.25em;height:1.25em}
+body .portraitSlot{
+ grid-area:photo;container-type:size;min-width:0;min-height:0;
+ display:grid;place-items:center;grid-template:100% / 100%
+}
+body #characters .scene{
+ position:relative;inset:auto;z-index:0;width:min(100%,148cqh);height:min(100%,85cqw);
+ border:1px solid #ebcf93c7;background:#0a141d;
+ box-shadow:0 6px 18px #07112066,0 1px 3px #07101bb0
+}
+body #characters .scene:after{
+ --gold-tip:#ffe3a8d6;
+ background:linear-gradient(45deg,var(--gold-tip) 7px,transparent 7px calc(100% - 7px),var(--gold-tip) calc(100% - 7px)),
+            linear-gradient(-45deg,var(--gold-tip) 7px,transparent 7px calc(100% - 7px),var(--gold-tip) calc(100% - 7px));
+ box-shadow:inset 0 0 0 2px #0a131ca3,inset 0 0 0 3px #dcc39185,inset 0 0 12px #271c1785
+}
+body #characters .figure{
+ inset:0;width:auto;height:auto;filter:none;mask-image:none;container-type:size;overflow:hidden
+}
+body #characters[data-person] #portrait{
+ top:0;left:50%;height:var(--print);width:auto;min-width:100%;min-height:100%;
+ object-fit:cover;object-position:var(--focus-x) top;mask-image:none;
+ transform:translateX(clamp(calc(50cqw - 100%),calc(-1 * var(--focus-x)),-50cqw))
+}
+@media(orientation:portrait){
+ body #characters #bio h1{font-size:clamp(1.55rem,min(7.05vw,4.5dvh),2.625rem)}
+ body #characters .voice{display:grid;align-items:center;min-height:2lh;margin-top:.5dvh}
+ body #characters .biography{margin-top:.2dvh}
+ body #characters .biography{letter-spacing:-.037em}
+}
+@media(orientation:portrait) and (max-height:700px){
+ body #characters .roman{display:none}
+ body #characters #openArt{margin-top:7px;font-size:.83rem}
+ body #characters #bio{margin-top:12px}
+}
+@media(orientation:portrait) and (max-width:365px){
+ body #characters #openArt{padding:0}
+ body #characters #openArt span{display:none}
+ body #characters #bio h1{font-size:1.6rem}
+ body #characters .voice{font-size:.85rem;letter-spacing:-.06em}
+ body #characters .biography{min-height:3lh;word-break:normal}
+}
+@media(orientation:portrait) and (max-height:600px){
+ body #characters{padding-block:16px}
+ body #characters[data-person] .shade{background:linear-gradient(180deg,#08152930 15%,#09182aab 33%,#091724ee 55%,#09131f 76%)}
+ body #characters #affiliations svg{display:none}
+ body #characters #affiliations button{height:42px;padding-bottom:0}
+ body #characters #members{padding-top:10px}
+}
+@media(orientation:landscape){
+ body .portraitBackdrop img{height:124%;object-position:center 33%}
+ body #characters[data-person] .shade{
+  background:linear-gradient(90deg,#071424f5,#08162ad1 42%,#08162a3b 70%,#08162a47)
+ }
+ body #characters{
+  grid-template-areas:"bio photo" "roster photo";
+  grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);grid-template-rows:minmax(min-content,1fr) auto;
+  column-gap:3vw;padding:19px max(4vw,env(safe-area-inset-right)) max(19px,env(safe-area-inset-bottom)) max(4vw,env(safe-area-inset-left))
+ }
+ body #characters #bio{margin:0}
+ body #characters #openArt{align-self:end;grid-area:photo;margin:0 8px 8px 0;padding:0;background:#0a141fd9}
+ body #openArt span{display:none}
+ body #characters .scene{width:min(100%,148cqh);height:100%}
+ body #characters .biography{min-height:0}
+ body #characters #members{justify-content:center}
+}
+@media(orientation:landscape) and (max-height:369px){
+ body #characters{padding-block:14px max(14px,env(safe-area-inset-bottom))}
+ body #characters #members{padding-top:8px}
+ body #characters #affiliations button{min-height:35px;height:35px}
+ body #characters #bio h1{font-size:min(4vw,7.1dvh);line-height:1.16}
+ body #characters .biography{max-height:none;line-height:1.33;overflow:visible}
+}
+@media(orientation:landscape) and (max-height:349px){
+ body #characters{padding-block:12px max(12px,env(safe-area-inset-bottom))}
+ body #characters .voice{line-height:1.22;margin-top:2px}
+ body #characters .biography{line-height:1.27;margin-top:2px}
+ body #characters #members .face{margin-bottom:0}
+}
+
+/* The framed illustration and its control share a box on wider displays. */
+@media (orientation:landscape) and (min-height:571px), (orientation:landscape) and (min-width:1025px){
+ body:not(.phone) #characters{
+  --pad-x:max(5.8vw,calc(50vw - 925px));
+  grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);
+  grid-template-rows:minmax(min-content,1fr) auto;
+  column-gap:4.5vw;padding:clamp(28px,6dvh,82px) var(--pad-x);
+ }
+ body:not(.phone) .portraitPanel{
+  display:block;grid-area:photo;position:relative;align-self:center;justify-self:center;
+  width:min(100%,97dvh);aspect-ratio:1.27;
+ }
+ body:not(.phone) .portraitSlot{width:100%;height:100%}
+ body:not(.phone) #characters .scene{width:100%;height:100%}
+ body:not(.phone) #characters #openArt{
+  position:absolute;inset:auto clamp(12px,1.35vw,24px) clamp(12px,1.35vw,24px) auto;
+  margin:0;padding:0 .95em;gap:.52em;font-size:clamp(.94rem,1.05vw,1.25rem);
+  background:#091521e8
+ }
+ body:not(.phone) #openArt span{display:inline}
+ body:not(.phone) #characters .voice{font-size:clamp(1.06rem,min(1.78vw,2.7dvh),1.95rem);margin-top:3.6dvh}
+ body:not(.phone) #characters .biography{font-size:var(--base);line-height:1.76;margin-top:1.6dvh;max-width:30em}
+ body:not(.phone) #characters .facts{font-size:clamp(.95rem,min(1.46vw,2.32dvh),1.42rem)}
+ body:not(.phone) #characters #bio h1{font-size:clamp(1.9rem,min(4.05vw,7.3dvh),5.6rem)}
+ body:not(.phone) #characters #bio{padding-bottom:1.7dvh}
+ body:not(.phone) #members{--tile:min(7.75vw,12dvh,140px);gap:min(2.1vw,3.4dvh);padding-top:clamp(15px,2.8dvh,40px)}
+ body:not(.phone) #affiliations button{height:clamp(42px,6dvh,70px);font-size:clamp(14px,1.21vw,22px)}
+ body:not(.phone) #characters .shade{
+  background:linear-gradient(90deg,#081421fa 0%,#0b1727ea 22%,#0b1829c2 47%,#0b19284d 75%,#09152383),
+             linear-gradient(0deg,#07121ec7,transparent 44%,#0814243a)
+ }
+}
+@media (orientation:landscape) and (min-height:571px) and (max-width:1050px){
+ body:not(.phone) #characters{--pad-x:4.5vw;column-gap:3.5vw;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+ body:not(.phone) .portraitPanel{aspect-ratio:1.04}
+ body:not(.phone) #characters .voice{margin-top:2.7dvh}
+ body:not(.phone) #characters .facts{gap:.6em}
+ body:not(.phone) #affiliations button{gap:.2em}
+}
+@media (orientation:landscape) and (max-width:810px) and (min-height:571px){
+ body:not(.phone) #affiliations button svg{display:none}
+ body:not(.phone) #characters #bio h1{font-size:4.1vw}
+ body:not(.phone) #characters .facts{font-size:.91rem}
+}
+@media (orientation:portrait) and (min-width:571px){
+ body #characters{padding:clamp(23px,4dvh,60px) max(7vw,calc(50vw - 490px)) clamp(26px,4dvh,60px)}
+ body #characters .voice{margin-top:1.6dvh;min-height:0}
+ body #characters .biography{min-height:0;margin-top:.85dvh}
+ body #characters #openArt{padding:0 1em;font-size:1rem}
+}
