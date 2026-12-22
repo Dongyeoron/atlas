@@ -59,9 +59,6 @@
  .plate{border-radius:50%;padding:0;width:44px;height:44px;top:5.5vw;right:5.5vw;background:#101820c4;box-shadow:0 2px 8px #0002,inset 0 0 0 3px #1a2329,inset 0 0 0 4px #dfb57066}
  .plate svg{width:21px;height:21px}
  .plate span{display:none}
- #openScene{width:auto;border-radius:0;padding:0 .87em;gap:.53em;font-size:clamp(.86rem,3.5vw,1rem)}
- #openScene span{display:inline}
- #openScene svg{width:1.19em;height:1.19em}
  #characters .composition,#world .composition{padding:0 6.8vw clamp(23px,3.5dvh,40px)}
  #bio h1,#story h1{font-size:clamp(1.74rem,min(8.7vw,4.7dvh),2.75rem);letter-spacing:-.065em}
  .roman{display:block;font-size:clamp(.8rem,3.35vw,1.15rem);margin:0 0 .6dvh;letter-spacing:.2em}

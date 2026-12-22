@@ -151,44 +151,5 @@
  .brand img{display:block}
 }
 
-/* Finished illustrations already have their own surroundings. The focal point
-   is expressed in source coordinates, shared by both rows of portraits. */
-:is([data-person=marlok],[data-id=marlok]){--focus-x:49%;--face-width:200%}
-:is([data-person=lennox],[data-id=lennox]){--focus-x:57%;--face-width:206%;--illustration-height:110%}
-:is([data-person=bram],[data-id=bram]){--focus-x:49%;--face-width:169%}
-:is([data-person=everard],[data-id=everard]){--focus-x:33%;--face-width:157%}
-:is([data-person=arthur],[data-id=arthur]){--focus-x:50%;--face-width:183%}
-:is([data-person=elio],[data-id=elio]){--focus-x:50%;--face-width:186%;--illustration-height:104%}
-:is([data-person=felix],[data-id=felix]){--focus-x:49%;--face-width:190%;--illustration-height:104%}
-:is([data-person=horus],[data-id=horus]){--focus-x:42%;--face-width:177%}
-.roster [data-composed] .face img{
- position:absolute;top:0;left:50%;width:var(--face-width);height:auto;
- transform:translateX(calc(-1 * var(--focus-x)));mix-blend-mode:normal;filter:none
-}
-.roster [data-composed] .face:after{box-shadow:inset 0 0 0 2px #0b141de6}
-#characters[data-composed=true] .setting{display:none}
-#characters[data-composed=true] .figure{filter:none}
-#characters[data-composed=true] #portrait{
- top:0;left:72%;width:auto;height:var(--illustration-height,100%);
- object-fit:cover;object-position:center top;
- transform:translateX(calc(-1 * var(--focus-x)));
- mask-image:linear-gradient(90deg,transparent,#000 19%)
-}
-@media(orientation:landscape){
- #characters[data-composed=true] .figure{mask-image:none}
- #characters[data-composed=true] .scene{background:linear-gradient(90deg,#0a1522 50%,#162432)}
- #characters[data-composed=true] .shade{
-  background:linear-gradient(90deg,#09131efc 2%,#0a1420fa 23%,#091625ed 35%,#091521bf 43%,transparent 64%),
-             linear-gradient(0deg,#06101ef2,transparent 34%)
- }
- #characters[data-composed=true] #portrait{min-height:40vw}
- #characters[data-person=lennox] #portrait{min-height:49vw}
- #characters:is([data-person=bram],[data-person=felix],[data-person=elio]) #portrait{min-height:42vw}
- #characters[data-person=everard] #portrait{min-height:38vw}
-}
-@media(orientation:portrait){
- #characters[data-composed=true] #portrait{
-  left:50%;min-width:100%;mask-image:none;
-  transform:translateX(clamp(calc(50vw - 100%),calc(-1 * var(--focus-x)),-50vw))
- }
-}
+.roster [data-id] .face img{mix-blend-mode:normal;filter:none}
+.roster [data-id] .face:after{box-shadow:inset 0 0 0 2px #0b141de6}

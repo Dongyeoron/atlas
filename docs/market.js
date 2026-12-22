@@ -96,9 +96,9 @@ export function createMarket(){
    if(mode==='detail')shops.forEach((p,i)=>{
      const {size,dx,dy,end}=geometry(p,scale,phone);
      const {node,hit,lines,diamond}=nodes[i];
-     if(phone&&hit){
+     if(hit){
        // The visible sign is smaller. Keep a full 44px touch target, including the seal.
-       const r=22/(size*scale);
+       const r=phone?22/(size*scale):0;
        hit.setAttribute('y',-r);hit.setAttribute('height',2*r);
      }
      diamond?.setAttribute('transform','rotate(45) scale('+clamp(.49/scale,.78,1.95)+')');
@@ -126,7 +126,7 @@ export function createMarket(){
    if(!active||!pane.clientWidth||!pane.clientHeight)return;
    const mobile=document.body.classList.contains('phoneMap');
    if(w===pane.clientWidth&&h===pane.clientHeight&&mobile===phone)return;
-   const keep=w>0&&(phone||mobile);
+   const keep=w>0;
    const prior=origin||{x,y,zoom};
    const cx=(w/2-prior.x)/base,cy=(h/2-prior.y)/base;
    phone=mobile;
@@ -134,7 +134,7 @@ export function createMarket(){
    base=Math.min(w/1920,h/1080);
    sheet.style.width=base*1920+'px';sheet.style.height=base*1080+'px';
    if(!keep){reset(false);return}
-   // Preserve the point under the centre and any open shop across phone rotation.
+   // Preserve the point under the centre and any open shop across window resizing and rotation.
    const fitted={x:w/2-cx*base,y:h/2-cy*base,zoom:prior.zoom};
    if(selected){origin=fitted;focusShop(selected,false)}
    else{({x,y,zoom}=fitted);draw()}

@@ -1,14 +1,14 @@
-/* The guide follows the existing phone breakpoint, including rotated phones. */
+/* Shared type, menus, kingdom map and calendar. */
 @font-face{font-family:GuideTitle;src:url(assets/guide/title.woff);font-weight:700;font-display:swap}
 @font-face{font-family:GuideBody;src:url(assets/guide/body.woff);font-weight:400;font-display:swap}
-.phone{--title:GuideTitle,var(--serif);--copy:GuideBody,AtlasSans,sans-serif}
-.phone #story .text{font-family:var(--copy)}
-.phone #story h1,.phone .chapters,.phone [href="#festival"],.phone #openRealm{font-family:var(--title)}
+:root{--title:GuideTitle,var(--serif);--copy:GuideBody,AtlasSans,sans-serif}
+body #story .text{font-family:var(--copy)}
+body #story h1,body .chapters,body [href="#festival"],body #openRealm{font-family:var(--title)}
 .phone #openRealm{right:5.5vw;top:5.5vw;width:auto;border-radius:0;padding:0 .87em;gap:.53em;font-size:clamp(.86rem,3.5vw,1rem)}
 .phone #openRealm span{display:inline}
 .phone #openRealm svg{width:1.26em}
 @media(orientation:portrait){
- .phone #landscape[src$="/rusty-spear-yard.webp"]{height:min(63%,83vw);object-position:53% center}
+ body #landscape[src$="/rusty-spear-yard.webp"]{height:min(63%,83vw);object-position:53% center}
 }
 @media(orientation:portrait) and (max-height:755px){
  .phone #world:has(#landscape[src$="/rusty-spear-yard.webp"]) .shade{background:linear-gradient(0deg,#0c1724 46%,transparent 65%)}
@@ -18,14 +18,14 @@
 }
 .phone .chapters button{padding-inline:.23em;gap:.28em}
 .phone .chapters button:first-child,.phone .chapters button:last-child{flex:1.24}
-.phone :is(.picker,#realm,#festival){font-family:var(--copy);-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.phone :is(.picker,#realm,#festival) h2{font-family:var(--title)}
-.phone .picker{width:92dvw;max-width:500px;max-height:90dvh;
+body :is(.picker,#realm,#festival){font-family:var(--copy);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body :is(.picker,#realm,#festival) h2{font-family:var(--title)}
+body .picker{width:92dvw;max-width:500px;max-height:90dvh;
  padding:12px 16px 19px;background:linear-gradient(140deg,#1a2d39,#09131c);
  color:var(--ivory);border:1px solid #dab97c;box-shadow:inset 0 0 0 4px #101923,inset 0 0 0 5px #b9975d87}
-.phone .picker::backdrop{background:#030b16ce;backdrop-filter:blur(4px)}
-.phone .picker .galleryHead{margin:0 -2px 10px 2px}
-.phone .picker h2{color:var(--gold);font-size:1.17rem}
+body .picker::backdrop{background:#030b16ce;backdrop-filter:blur(4px)}
+body .picker .galleryHead{margin:0 -2px 10px 2px}
+body .picker h2{color:var(--gold);font-size:1.17rem}
 #placeList,#months{display:grid;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
 #placeList button,#months button,#towns button{display:flex;flex-direction:column;justify-content:center;align-items:center;
  font:700 .94rem/1.3 var(--title);color:var(--ivory);background:#0b151f9e;border:1px solid #b798645e}
@@ -36,7 +36,7 @@
 #months{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 #months button{height:clamp(62px,10dvh,86px);font-size:1.1rem}
 #months small,#towns small{font:400 .85rem/1.25 var(--copy);margin-top:4px;color:#d7c29d}
-.phone #months small,.phone #eventText h2{word-break:keep-all;word-spacing:.08em}
+body #months small,body #eventText h2{word-break:keep-all;word-spacing:.08em}
 #placeList button[aria-pressed=true],#months button[aria-pressed=true],#towns button[aria-pressed=true]{
  background:#96723747;border-color:var(--gold);box-shadow:inset 0 0 0 2px #17212b,inset 0 0 0 3px #c69757a8;color:#fada9d}
 #realm[open]{
@@ -123,8 +123,8 @@
  .phone #openRealm{right:4vw}
  .phone #world .composition{padding-left:max(4.5vw,env(safe-area-inset-left))}
  .phone #world .chapters{width:50vw;font-size:.9rem}
- .phone #story .text{max-width:51vw;max-height:44dvh;overflow:auto;pointer-events:auto}
- .phone .picker{max-width:800px;max-height:96dvh}
+ body #story .text{max-width:51vw;max-height:44dvh;overflow:auto;pointer-events:auto}
+ body .picker{max-width:800px;max-height:96dvh}
  #placeList,#months{grid-template-columns:repeat(4,minmax(0,1fr))}
  #placeList button{height:clamp(78px,33dvh,185px)}
  #months button{height:clamp(53px,20dvh,90px)}
@@ -152,4 +152,127 @@
  .phoneMap nav a svg{display:none}
  .phoneMap nav a{min-height:36px}
  .phoneMap nav{max-height:none}
+}
+
+/* Keep the same paintings in view across screen sizes. */
+@media (orientation:landscape) and (min-height:571px), (orientation:landscape) and (min-width:1025px){
+ body:not(.phone) #world .scene{background:#0b1521}
+ body:not(.phone) #landscape{
+  position:absolute;inset:0 0 0 auto;width:65%;height:100%;object-fit:cover;
+  object-position:50% 47%;mask-image:linear-gradient(90deg,transparent,#000 36%)
+ }
+ body:not(.phone) #landscape[src$="demis-castle-vertical.webp"]{object-position:50% 36%}
+ body:not(.phone) #landscape[src$="market-vertical.webp"]{object-position:50% 41%}
+ body:not(.phone) #world .shade{
+  background:linear-gradient(90deg,#09131e 0%,#0c1825eb 28%,#0b1826b8 43%,transparent 65%),
+             linear-gradient(0deg,#06111ec4,transparent 29%)
+ }
+ body:not(.phone) #story .text{max-width:min(37vw,26em)}
+ body:not(.phone) #world .composition{width:auto}
+ body:not(.phone) #world .chapters{min-width:min(37vw,26rem)}
+ body:not(.phone) .chapters button{flex:1 0 auto}
+ body:not(.phone) #openRealm{font-family:var(--title)}
+ body:not(.phone) .picker{max-width:min(86vw,1060px);padding:18px 24px 28px}
+ body:not(.phone) .picker .galleryHead{margin:0 0 18px}
+ body:not(.phone) .picker h2{font-size:clamp(1.25rem,1.62vw,1.62rem)}
+ #placeList,#months{gap:clamp(9px,1vw,16px)}
+ #placeList button{height:clamp(116px,27dvh,210px);font-size:clamp(1rem,1.25vw,1.25rem)}
+ #placeList span{padding-bottom:1em}
+ #months button{height:clamp(74px,15dvh,126px);font-size:clamp(1.15rem,1.55vw,1.5rem)}
+ #months small,#towns small{font-size:clamp(.91rem,1.05vw,1.1rem)}
+
+ body:not(.phone) #realm[open]{
+  grid-template-columns:minmax(0,1fr) minmax(345px,38%);grid-template-rows:auto 1fr;
+  padding:clamp(22px,4.5dvh,72px) 4vw;column-gap:3vw;
+ }
+ body:not(.phone) #realmView{border:1px solid #dcbd7c80;background:#08152066}
+ body:not(.phone) #realm .galleryHead{border-bottom:1px solid #d1a86966;padding-bottom:1.8dvh}
+ body:not(.phone) #realmTitle{font-size:clamp(1.3rem,2.1vw,2.1rem);color:var(--gold)}
+ body:not(.phone) .mapBar{padding:0 0 1.6dvh}
+ body:not(.phone) .mapBar :is(button,output){font-size:clamp(1rem,1.22vw,1.32rem)}
+ body:not(.phone) #cityDesc{font-size:clamp(1rem,1.28vw,1.38rem);min-height:6em;line-height:1.7}
+ body:not(.phone) #towns{gap:clamp(6px,.7vw,14px)}
+ body:not(.phone) #towns button{font-size:clamp(1rem,1.34vw,1.36rem);min-height:clamp(68px,11dvh,118px)}
+
+ body:not(.phone) #leaf{
+  grid-template-columns:46% minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;
+  align-content:center;min-height:430px
+ }
+ body:not(.phone) .season:after{
+  background:linear-gradient(0deg,#081623ed,transparent 42%),linear-gradient(270deg,#0c1b29 0%,transparent 14%)
+ }
+ body:not(.phone) .turnMonth{bottom:12%;left:12%;right:12%}
+ body:not(.phone) .turnMonth button{min-height:clamp(46px,4vw,68px);font-size:clamp(1.1rem,1.35vw,1.5rem)}
+ body:not(.phone) .turnMonth button:not(#pickMonth){aspect-ratio:1}
+ body:not(.phone) #pickMonth{font-size:clamp(2.2rem,min(4.8vw,7.4dvh),5rem)}
+ body:not(.phone) #pickMonth svg{width:.43em;height:.43em}
+ body:not(.phone) #dates{
+  width:min(82%,78dvh,810px);margin:7.2dvh 0 0;justify-self:center;align-self:end;
+  height:min(100% - 7.2dvh,31vw,510px);padding:2dvh 5%;font-size:clamp(1.05rem,min(1.7vw,2.7dvh),1.95rem)
+ }
+ body:not(.phone) #dates mark:before{max-height:2.2em}
+ body:not(.phone) #eventText{
+  width:min(83%,78dvh,820px);padding:4.5dvh 0 6.2dvh;justify-self:center;align-self:start;
+  min-height:clamp(175px,31dvh,425px)
+ }
+ body:not(.phone) #eventText p{font-size:clamp(1rem,min(1.38vw,2.26dvh),1.38rem);line-height:1.7;text-wrap:balance}
+ body:not(.phone) #eventText h2{margin:1.3dvh 0 1.35dvh;font-size:clamp(1.62rem,min(2.85vw,4.3dvh),3.45rem)}
+ body:not(.phone) .eventDate,body:not(.phone) .eventDate button{font-size:clamp(1rem,1.36vw,1.38rem)}
+}
+@media(hover:hover){
+ :is(#placeList,#months,#towns) button:hover{border-color:var(--gold);color:#ffdb94;background-color:#bd97522e}
+ #placeList button:hover img{filter:brightness(1.12)}
+ :is(.mapBar,.turnMonth,.eventDate) button:hover:not(:disabled){color:#ffeabd;filter:brightness(1.35)}
+}
+@media(orientation:portrait) and (min-width:571px){
+ body .picker{max-width:min(86vw,750px)}
+ #placeList button{height:clamp(98px,16dvh,180px)}
+ #world .chapters{width:100%}
+ #world .chapters button{flex:1}
+ #openRealm{width:auto;padding:0 .9em;border-radius:0}
+ #openRealm span{display:inline}
+ #dates{max-height:460px}
+}
+@media (orientation:landscape) and (min-width:741px) and (max-width:1160px){
+ body:not(.phone) header{padding-inline:2.3vw;gap:1vw;display:flex}
+ body:not(.phone) nav{gap:.3vw;margin:0}
+ body:not(.phone) nav a{min-width:0;gap:.4em;font-size:1rem;padding:0 .75em}
+ body:not(.phone) .utilities{gap:.42vw}
+ body:not(.phone) .brand{font-size:1.14rem}
+ body:not(.phone) #story .text{max-width:42vw}
+}
+@media (orientation:landscape) and (max-width:980px){
+ body:not(.phone) #openCast span{display:none}
+ body:not(.phone) nav a{padding:0 .52em}
+ body:not(.phone) .brand{font-size:1rem}
+}
+@media (orientation:landscape) and (max-width:850px){
+ body:not(.phone) .brand span{display:none}
+ body:not(.phone) .brand img{display:block}
+ body:not(.phone) #story .text{max-width:47vw;line-height:1.65}
+ body:not(.phone) #world .chapters button{padding-inline:.6em}
+ body:not(.phone) #realm[open]{grid-template-columns:minmax(0,1fr) minmax(295px,44%);padding-inline:2.5vw}
+}
+
+/* Keep the stove and the foreground meal together in the tavern illustration. */
+#placeList img[src$="/pig.webp"]{object-position:75% 57%}
+@media (orientation:landscape){
+ body #world #landscape[src$="/pig.webp"]{object-position:81% 82%}
+}
+@media (orientation:portrait){
+ #world:has(#landscape[src$="/pig.webp"]){
+  display:grid;grid-template-rows:minmax(0,1fr) auto;
+  background:#0c1724
+ }
+ #world:has(#landscape[src$="/pig.webp"]) .scene{
+  position:relative;grid-row:1;min-height:0;height:calc(100% + 12px);
+  mask-image:linear-gradient(#000 78%,#000b 89%,transparent)
+ }
+ #world #landscape[src$="/pig.webp"]{
+  height:100%;object-position:78% 78%;mask-image:none
+ }
+ #world:has(#landscape[src$="/pig.webp"]) .shade{display:none}
+ #world:has(#landscape[src$="/pig.webp"]) .composition{
+  grid-row:2;height:auto;padding-top:clamp(5px,1.2dvh,16px)
+ }
 }

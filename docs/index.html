@@ -23,7 +23,7 @@
   <a href="#world" aria-current="page"><svg><use href="icons.svg#book"/></svg>세계관</a>
   <a href="#characters"><svg><use href="icons.svg#people"/></svg>인물 소개</a>
   <a href="#map"><svg><use href="icons.svg#map"/></svg>데미스 지도</a>
-  <a href="#festival" hidden><svg><use href="icons.svg#calendar"/></svg>축제</a>
+  <a href="#festival"><svg><use href="icons.svg#calendar"/></svg>축제</a>
  </nav>
  <div class="utilities">
   <button id="openCast" aria-label="전체 인물" aria-haspopup="dialog" title="전체 인물" hidden><svg><use href="icons.svg#grid"/></svg><span>전체 인물</span></button>
@@ -39,8 +39,7 @@
    <div id="story" aria-live="polite" aria-atomic="true"></div>
    <div class="chapters" role="group" aria-label="세계관 주제"></div>
   </div>
-  <button class="plate" id="openScene" hidden aria-label="풍경 보기" aria-haspopup="dialog"><svg><use href="icons.svg#image"/></svg><span>풍경 보기</span></button>
-  <button class="plate" id="openRealm" hidden aria-label="왕국 지도" aria-haspopup="dialog"><svg><use href="icons.svg#compass"/></svg><span>왕국 지도</span></button>
+  <button class="plate" id="openRealm" aria-label="왕국 지도" aria-haspopup="dialog"><svg><use href="icons.svg#compass"/></svg><span>왕국 지도</span></button>
  </section>
  <section id="festival" aria-label="왕국 축제 달력" hidden>
   <div id="leaf">
@@ -58,8 +57,11 @@
  </section>
  <section id="characters" aria-label="인물 소개" hidden>
   <div class="portraitBackdrop" aria-hidden="true"></div>
-  <div class="portraitSlot">
-   <div class="scene"><div class="setting"></div><div class="figure"><img id="portrait" alt=""></div></div>
+  <div class="portraitPanel">
+   <div class="portraitSlot">
+    <div class="scene"><div class="figure"><img id="portrait" alt=""></div></div>
+   </div>
+   <button class="plate" id="openArt" aria-label="원화 보기" aria-haspopup="dialog"><svg><use href="icons.svg#image"/></svg><span>원화 보기</span></button>
   </div>
   <div class="shade"></div>
   <div class="motes" aria-hidden="true"></div>
@@ -70,7 +72,6 @@
     <div id="members" class="roster" role="group" aria-label="인물 선택"></div>
    </div>
   </div>
-  <button class="plate" id="openArt" aria-label="원화 보기" aria-haspopup="dialog"><svg><use href="icons.svg#image"/></svg><span>원화 보기</span></button>
  </section>
 
  <section id="map" aria-label="데미스 지도" hidden>
@@ -139,7 +140,7 @@
 </dialog>
 <dialog id="realm" aria-labelledby="realmTitle">
  <div class="galleryHead"><h2 id="realmTitle"><svg><use href="icons.svg#compass"/></svg>피커 왕국 지도</h2><button class="icon dismiss" aria-label="왕국 지도 닫기" autofocus><svg><use href="icons.svg#close"/></svg></button></div>
- <div id="realmView" tabindex="0" aria-label="왕국 지도. 두 손가락으로 확대하고 한 손가락으로 이동할 수 있습니다.">
+ <div id="realmView" tabindex="0" aria-label="왕국 지도. 휠이나 두 손가락으로 확대하고, 끌어서 이동하세요. 방향키와 +, −, Home 키도 사용할 수 있습니다.">
   <img id="realmArt" alt="중앙의 데미스, 북쪽 에델, 북서쪽 카란, 북동쪽 실반, 서쪽 라돈, 남서쪽 베른, 남동쪽 루체, 남쪽 포르토가 그려진 피커 왕국" draggable="false">
  </div>
  <div class="realmPanel">
@@ -160,7 +161,6 @@
 <dialog id="gallery" aria-labelledby="artTitle">
  <div class="galleryHead"><h2 id="artTitle"></h2><button class="icon dismiss" aria-label="원화 닫기" autofocus><svg><use href="icons.svg#close"/></svg></button></div>
  <div class="viewer"><img alt="" id="artImage"></div>
- <div id="pictures" role="group" aria-label="원화 선택"></div>
 </dialog>
 <dialog id="guide" aria-labelledby="guideTitle">
  <button class="icon dismiss" aria-label="조작법 닫기" autofocus><svg><use href="icons.svg#close"/></svg></button>
