@@ -8,13 +8,33 @@
  <title>아틀라스 이송 총관</title>
  <link rel="icon" href="assets/crest.svg">
  <link rel="preload" as="font" href="assets/myeongjo.woff" type="font/woff" crossorigin>
- <link href="style.css" rel="stylesheet">
- <link href="stage.css" rel="stylesheet">
- <link href="roster.css" rel="stylesheet">
- <link href="market.css" rel="stylesheet">
- <link href="phone-map.css" rel="stylesheet">
- <link href="guide.css" rel="stylesheet">
- <link href="portraits.css" rel="stylesheet">
+ <link href="style.css?v=23-3b67d42b" rel="stylesheet">
+ <link href="stage.css?v=23-3b67d42b" rel="stylesheet">
+ <link href="roster.css?v=23-3b67d42b" rel="stylesheet">
+ <link href="market.css?v=23-3b67d42b" rel="stylesheet">
+ <link href="phone-map.css?v=23-3b67d42b" rel="stylesheet">
+ <link href="guide.css?v=23-3b67d42b" rel="stylesheet">
+ <link href="portraits.css?v=23-3b67d42b" rel="stylesheet">
+ <!-- The HTML and its module dependencies must load the same release. -->
+ <script type="importmap">
+{
+  "imports": {
+    "./content.js": "./content.js?v=23-3b67d42b",
+    "./gestures.js": "./gestures.js?v=23-3b67d42b",
+    "./guide-data.js": "./guide-data.js?v=23-3b67d42b",
+    "./guide.js": "./guide.js?v=23-3b67d42b",
+    "./map.js": "./map.js?v=23-3b67d42b",
+    "./market-data.js": "./market-data.js?v=23-3b67d42b",
+    "./market.js": "./market.js?v=23-3b67d42b",
+    "./music.js": "./music.js?v=23-3b67d42b"
+  }
+}
+ </script>
+ <link rel="modulepreload" href="./main.js?v=23-3b67d42b">
+ <style>
+ .atlas-recovery{position:fixed;z-index:99;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(84vw,26rem);padding:1.4rem;text-align:center;background:#0c151e;color:#fff6df;border:1px solid #b69a67;line-height:1.65;word-break:keep-all}
+ .atlas-recovery button{display:block;margin:.8rem auto 0;padding:.25rem 1rem;border:1px solid #cda968;color:#ffdda8}
+ </style>
 </head>
 <body>
 <header>
@@ -174,6 +194,18 @@
 </dialog>
 <div id="message" role="status" hidden></div>
 <audio id="bgm" preload="none" hidden></audio>
-<script type="module" src="main.js"></script>
+<noscript><p class="atlas-recovery">아틀라스를 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+<div class="atlas-recovery" role="alert" id="atlasRecovery" hidden>
+ <p>화면을 불러오지 못했어요.</p>
+ <button type="button">다시 불러오기</button>
+</div>
+<script type="module">
+ const recovery = document.getElementById('atlasRecovery');
+ recovery.querySelector('button').onclick = () => location.reload();
+ import('./main.js?v=23-3b67d42b').catch(error => {
+   console.error(error);
+   recovery.hidden = false;
+ });
+</script>
 </body>
 </html>
